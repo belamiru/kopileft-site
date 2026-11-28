@@ -474,6 +474,87 @@ input {
   font-weight: 700;
 }
 
+/* Контакты */
+
+.contacts-section {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0;
+  color: var(--white);
+  background:
+    linear-gradient(90deg, rgba(17, 17, 17, 0.94) 0%, rgba(17, 17, 17, 0.86) 48%, rgba(17, 17, 17, 0.72) 100%),
+    url("images/contacts/typography.webp") center / cover no-repeat;
+}
+
+.contacts-inner {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: 42px;
+}
+
+.contacts-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contacts-info .eyebrow {
+  color: var(--yellow);
+}
+
+.contacts-info h2 {
+  margin-bottom: 28px;
+  color: var(--white);
+}
+
+.contacts-details,
+.contacts-company {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.contacts-details p,
+.contacts-company p {
+  margin: 0 0 12px;
+}
+
+.contacts-details a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.contacts-details a:hover {
+  color: var(--yellow);
+}
+
+.contacts-company {
+  margin-top: 22px;
+  color: #d4d4d4;
+  font-size: 15px;
+}
+
+.contacts-company p {
+  margin-bottom: 6px;
+}
+
+.contacts-map {
+  min-height: 410px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  background: #d6d6db;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
+}
+
+.contacts-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  border: 0;
+}
+
 /* Финальный призыв */
 
 .final-cta {
@@ -557,6 +638,23 @@ input {
 .footer-inner span {
   color: #bdbdbd;
   font-size: 14px;
+}
+
+
+@media (max-width: 760px) {
+  .contacts-section {
+    padding: 58px 0;
+  }
+
+  .contacts-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contacts-map,
+  .contacts-map iframe {
+    min-height: 330px;
+  }
 }
 
 /* Адаптация */
