@@ -305,28 +305,10 @@ input {
 }
 
 .service-image {
+  display: block;
+  width: 100%;
   height: 175px;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
-.service-image-stickers {
-  background:
-    radial-gradient(circle at 25% 35%, #d7e7ff 0 8%, transparent 9%),
-    radial-gradient(circle at 65% 58%, #ffe85b 0 10%, transparent 11%),
-    radial-gradient(circle at 78% 25%, #ff72bd 0 8%, transparent 9%),
-    linear-gradient(135deg, #eef1f5, #cbd1d9);
-}
-
-.service-image-wide {
-  background:
-    linear-gradient(140deg, #ee35b0, #00aeea 40%, #ffe500 75%, #7946d8);
-}
-
-.service-image-riso {
-  background:
-    linear-gradient(145deg, #151515, #5149d4 45%, #f2cf29 46%, #e8e8e8 75%);
+  object-fit: cover;
 }
 
 .service-card-content {
