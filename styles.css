@@ -389,9 +389,13 @@ input {
   margin-bottom: 18px;
   border-radius: 50%;
   background: #e6f3ff;
-  color: var(--blue);
-  font-size: 24px;
-  font-weight: 700;
+}
+
+.benefit-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .benefit p,
