@@ -44,7 +44,7 @@
 
       <div class="header-actions">
 
-        <a class="button button-yellow" href="#calculator">
+        <a class="button button-yellow" href="nakleiki-iz-vinilovoi-plenki/#calculator">
           Рассчитать заказ
         </a>
         <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation">
@@ -79,18 +79,36 @@
             за 1–2 рабочих дня. Срочные заказы обсудим отдельно.
           </div>
 
-          <div class="hero-buttons">
-            <a class="button button-yellow" href="#calculator">
-              Рассчитать наклейки <span>→</span>
-            </a>
+          <form class="callback-form" id="callback-form" novalidate>
+            <div class="callback-form-row">
+              <label class="visually-hidden" for="callback-phone">Номер телефона</label>
+              <input
+                id="callback-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="Ваш номер телефона"
+                aria-describedby="callback-hint callback-status"
+                required
+              >
+              <button class="button button-yellow" type="submit">
+                Перезвоните мне <span>→</span>
+              </button>
+            </div>
+            <p class="callback-hint" id="callback-hint">Можно ввести номер через 8, +7 или просто с 9.</p>
+            <p class="callback-status" id="callback-status" role="status" aria-live="polite"></p>
+          </form>
 
-            <a
-              class="button button-white"
-              href="https://t.me/copy1eft"
-              target="_blank"
-              rel="noopener"
-            >
-              Написать нам <span>↗</span>
+          <div class="hero-contact-line">
+            <span>Написать нам:</span>
+            <a class="social-contact" href="https://max.ru/id463229832170_1_bot" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX">
+              <img src="images/social/max.svg" alt="MAX" width="24" height="24">
+              <span>MAX</span>
+            </a>
+            <a class="social-contact" href="https://t.me/copy1eft" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
+              <img src="images/social/telegram.svg" alt="Telegram" width="24" height="24">
+              <span>Telegram</span>
             </a>
           </div>
 
@@ -132,26 +150,6 @@
       </div>
     </section>
 
-    <!-- Калькулятор -->
-    <section class="section calculator-section" id="calculator">
-      <div class="container calculator-box">
-
-        <div class="calculator-intro">
-          <h2>Рассчитайте стоимость наклеек</h2>
-          <p>
-            Выберите размер, тираж и дополнительные опции.
-          </p>
-        </div>
-
-        <div class="calculator-placeholder">
-          <p>
-            Калькулятор будет добавлен следующим этапом.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
     <!-- Преимущества -->
     <section class="section" id="business">
       <div class="container">
@@ -187,47 +185,19 @@
       </div>
     </section>
 
-    <!-- Для бизнеса -->
-    <section class="section" id="applications">
-      <div class="container">
-
-        <h2>Для чего бизнесу нужны наклейки и этикетки</h2>
-
-        <div class="task-grid">
-
-          <article class="task-card">
-            <div class="task-icon">▣</div>
-            <h3>Брендирование товара</h3>
-            <p>
-              Наклейка с логотипом на товаре или упаковке.
-            </p>
-          </article>
-
-          <article class="task-card">
-            <div class="task-icon">▤</div>
-            <h3>Этикетка с информацией</h3>
-            <p>
-              Название, состав, срок годности и штрихкод.
-            </p>
-          </article>
-
-          <article class="task-card">
-            <div class="task-icon">⌗</div>
-            <h3>QR-код для связи</h3>
-            <p>
-              Ссылка на сайт, контакты или видеоинструкцию.
-            </p>
-          </article>
-
-          <article class="task-card">
-            <div class="task-icon">⚙</div>
-            <h3>Восстановление маркировки</h3>
-            <p>
-              Замена этикеток на приборах после ремонта или износа.
-            </p>
-          </article>
-
+    <section class="prepress-section" id="prepress">
+      <div class="container prepress-inner">
+        <div class="prepress-copy">
+          <p class="eyebrow">ПОДГОТОВКА ФАЙЛОВ</p>
+          <h2>Требования к макетам</h2>
+          <p>Проверьте файл перед отправкой в печать. Если потребуется, поможем подготовить макет.</p>
+          <a class="button button-yellow" href="trebovaniya-k-maketam/">Открыть требования <span>→</span></a>
         </div>
+        <ol class="prepress-checklist">
+          <li><span>01</span><div><strong>Формат</strong><p>JPG, PNG, PDF, TIFF или векторный файл.</p></div></li>
+          <li><span>02</span><div><strong>Параметры печати</strong><p>Проверьте размер, разрешение, вылеты под обрез и безопасные поля.</p></div></li>
+          <li><span>03</span><div><strong>Отправка</strong><p>Прикрепляйте JPG и PNG в мессенджере как файл, чтобы сохранить качество.</p></div></li>
+        </ol>
       </div>
     </section>
 
@@ -284,20 +254,25 @@
     <noscript>Для просмотра галереи включите JavaScript.</noscript>
   </div>
 </section>
-    <section class="section section-muted" id="prepress">
-      <div class="container info-columns">
-        <div>
-          <p class="eyebrow">ПОДГОТОВКА ФАЙЛОВ</p>
-          <h2>Требования к макетам</h2>
-        </div>
-        <div>
-          <p>Принимаем JPG, PNG, PDF, TIFF и профессиональные форматы. Для хорошего результата важны размер, разрешение, вылеты под обрез, охранные поля и цветовой профиль.</p>
-          <p>JPG и PNG отправляйте в мессенджере как файл или документ, чтобы не потерять качество. Макеты в RGB мы тоже принимаем, но оттенки при печати могут отличаться.</p>
-          <a class="button button-white" href="trebovaniya-k-maketam/">Подробнее о требованиях <span>→</span></a>
+
+    <section class="section delivery-section" id="delivery">
+      <div class="container">
+        <p class="eyebrow">ЗАКАЗ И ПОЛУЧЕНИЕ</p>
+        <h2>Доставка и оплата</h2>
+        <div class="delivery-grid">
+          <div class="delivery-column">
+            <h3>Как получить заказ</h3>
+            <div class="delivery-item"><strong>Самовывоз</strong><p>Заберите готовый заказ в типографии в Воронеже.</p><a href="#contacts">Адрес и карта <span>↓</span></a></div>
+            <div class="delivery-item"><strong>Доставка</strong><p>Отправляем через Ozon или Яндекс Go. Способ и стоимость согласуем при оформлении.</p></div>
+          </div>
+          <div class="delivery-column">
+            <h3>Как оплатить</h3>
+            <div class="delivery-item"><strong>До запуска в работу</strong><p>Согласуем стоимость, сроки и способ оплаты до начала изготовления.</p></div>
+            <div class="delivery-item"><strong>Для организаций</strong><p>Подготовим необходимые документы для оплаты и закрытия заказа.</p></div>
+          </div>
         </div>
       </div>
     </section>
-    <section class="section" id="delivery"><div class="container info-columns"><div><p class="eyebrow">ЗАКАЗ И ПОЛУЧЕНИЕ</p><h2>Доставка и оплата</h2></div><div><p>Согласуем задачу, тираж, сроки и способ получения до запуска в работу. Оплата — по согласованию, для организаций подготовим документы.</p><p>Забрать заказ можно в Воронеже. Также отправляем заказы через Ozon и Яндекс Go; условия доставки уточняются при оформлении.</p></div></div></section>
 
     <!-- Финальный призыв -->
     <section class="final-cta" id="subscribe">

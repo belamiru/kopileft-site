@@ -247,10 +247,99 @@ input {
   line-height: 1.35;
 }
 
-.hero-buttons {
+.callback-form {
+  max-width: 590px;
+  margin: 0 0 14px;
+}
+
+.callback-form-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+}
+
+.callback-form input {
+  min-width: 240px;
+  min-height: 46px;
+  flex: 1 1 250px;
+  padding: 12px 17px;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  border-radius: 999px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--black);
+}
+
+.callback-form input:focus {
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+.callback-form input.is-invalid {
+  border-color: #c52d2d;
+}
+
+.callback-form .button {
+  flex: 0 0 auto;
+}
+
+.callback-hint,
+.callback-status {
+  margin: 7px 0 0;
+  color: #555555;
+  font-size: 12px;
+}
+
+.callback-status:empty {
+  display: none;
+}
+
+.callback-status.is-error {
+  color: #a32323;
+}
+
+.callback-status.is-success {
+  color: #276b35;
+}
+
+.hero-contact-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 27px;
+  color: #3e3e3e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.social-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #3e3e3e;
+  transition: opacity 0.2s ease;
+}
+
+.social-contact:hover {
+  opacity: 0.6;
+}
+
+.social-contact img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .hero-location {
@@ -373,7 +462,11 @@ input {
   padding: 76px 0;
   color: var(--black);
   background:
-    linear-gradient(135deg, rgba(247, 247, 251, 0.9) 0%, rgba(232, 232, 237, 0.82) 100%),
+    linear-gradient(
+      135deg,
+      rgba(247, 247, 251, 0.96) 0%,
+      rgba(232, 232, 237, 0.93) 100%
+    ),
     url("images/contacts/typography.webp") center / cover no-repeat;
 }
 
