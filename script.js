@@ -99,3 +99,25 @@ if (callbackForm && callbackPhone && callbackStatus) {
     }
   });
 }
+
+// Предварительный расчёт наклеек: площадь без технологических потерь.
+(() => {
+  const root=document.querySelector('.sticker-calculator-card'); if(!root)return;
+  const w=root.querySelector('#sticker-width'),h=root.querySelector('#sticker-height'),q=root.querySelector('#sticker-quantity');
+  const total=root.querySelector('#calc-total'),unit=root.querySelector('#calc-unit'),detail=root.querySelector('#calc-detail');
+  const presets=[...root.querySelectorAll('[data-quantity]')];
+  const mat={white:0,clear:0,holographic:10,gold:10,silver:10}, ink={cmyk:0,white:15,'white-cmyk':30};
+  const rates=[[.5,3500],[1,2500],[2,1800],[4,1600],[6,1400],[10,1200],[15,1100],[20,1000],[Infinity,950]];
+  const n=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),r=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+  function update(){const width=+w.value,height=+h.value,qty=+q.value;presets.forEach(b=>b.classList.toggle('is-active',+b.dataset.quantity===qty));
+    if(!width||!height||!qty){total.textContent='—';unit.textContent='— ₽ за штуку';detail.textContent='Введите размер и тираж для расчёта.';return;}
+    if(!Number.isInteger(qty)||qty<50||qty>10000){total.textContent='—';unit.textContent='';detail.textContent='Для такого тиража напишите нам — обсудим возможность изготовления.';return;}
+    const area=width*height*qty/1e6,rate=rates.find(([limit])=>area<=limit)[1],base=area*rate;
+    const m=root.querySelector('[name="material"]:checked').value,p=root.querySelector('[name="print-type"]:checked').value;
+    const price=Math.max(500,base*(1+(mat[m]+ink[p])/100));total.textContent=`${r.format(Math.round(price))} ₽`;unit.textContent=`${n.format(price/qty)} ₽ за штуку`;detail.textContent=`Площадь ${n.format(area)} м² · тариф ${r.format(rate)} ₽/м²`;
+  }
+  root.querySelectorAll('input').forEach(el=>el.addEventListener('input',update));root.querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',update));
+  presets.forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.quantity;update();}));
+  root.querySelector('#calc-copy').addEventListener('click',async()=>{const m=root.querySelector('[name="material"]:checked').closest('label').textContent.trim(),p=root.querySelector('[name="print-type"]:checked').closest('label').textContent.trim();const text=`Материал: ${m}\nРазмер: ${w.value||'—'} × ${h.value||'—'} мм\nТираж: ${q.value||'—'}\nПечать: ${p}\n${detail.textContent}\nСтоимость: ${total.textContent}`;const status=root.querySelector('#calc-copy-status');try{await navigator.clipboard.writeText(text);status.textContent='Параметры скопированы';}catch{status.textContent=text;}});
+  update();
+})();

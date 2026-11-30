@@ -41,36 +41,24 @@
 </header>
 
 <main>
-  <section class="section page-intro">
-    <div class="container">
-      <p class="eyebrow">ТИПОГРАФИЯ «КОПИЛЕФТ» · ВОРОНЕЖ</p>
-      <h1>Наклейки и этикетки</h1>
-      <p>
-        Страница находится в разработке. Здесь будет подробная
-        информация об услуге, примеры работ и условия заказа.
-      </p>
+  <section class="sticker-hero" id="calculator"><div class="container sticker-hero-grid">
+    <div class="sticker-hero-copy"><p class="eyebrow">ТИПОГРАФИЯ «КОПИЛЕФТ» · ВОРОНЕЖ</p><h1>Печать наклеек<br>и этикеток<br>в Воронеже</h1>
+      <p class="sticker-hero-text">Печатаем наклейки и этикетки для бизнеса на белой, прозрачной, голографической, золотой и серебряной плёнке. Контурная резка входит в стоимость.</p>
+      <a class="button sticker-hero-cta" href="#sticker-calculator">Рассчитать стоимость</a><p class="sticker-hero-note">Обычно изготавливаем за 1–2 рабочих дня. Срочный заказ обсудим.</p>
+      <ul class="sticker-hero-points"><li>▤　Тиражи от 50 до 10 000 штук</li><li>✂　Контурная резка включена</li><li>◉　Наклейки на листах</li></ul>
     </div>
-  </section>
-    <!-- Калькулятор -->
-    <section class="section calculator-section" id="calculator">
-      <div class="container calculator-box">
-
-        <div class="calculator-intro">
-          <h2>Рассчитайте стоимость наклеек</h2>
-          <p>
-            Выберите размер, тираж и дополнительные опции.
-          </p>
-        </div>
-
-        <div class="calculator-placeholder">
-          <p>
-            Калькулятор будет добавлен следующим этапом.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
+    <div class="sticker-calculator-card" id="sticker-calculator">
+      <fieldset class="calc-group"><legend>Выберите материал</legend><div class="calc-options">
+        <label><input type="radio" name="material" value="white" checked>Белая плёнка</label><label><input type="radio" name="material" value="clear">Прозрачная плёнка</label><label><input type="radio" name="material" value="holographic">Голографическая плёнка</label><label><input type="radio" name="material" value="gold">Золотая плёнка</label><label><input type="radio" name="material" value="silver">Серебряная плёнка</label></div></fieldset>
+      <fieldset class="calc-group"><legend>Размер одной наклейки</legend><div class="calc-inputs"><label>Ширина, мм<input id="sticker-width" type="number" min="1" step="1" placeholder="Например, 50"></label><label>Высота, мм<input id="sticker-height" type="number" min="1" step="1" placeholder="Например, 50"></label></div><small>Укажите максимальную ширину и высоту одной наклейки.</small></fieldset>
+      <fieldset class="calc-group"><legend>Выберите тираж</legend><div class="calc-quantity-presets"><button type="button" data-quantity="50">50</button><button type="button" data-quantity="100">100</button><button type="button" data-quantity="300">300</button><button type="button" data-quantity="500">500</button><button type="button" data-quantity="1000">1 000</button></div><label class="calc-custom">Другое количество<input id="sticker-quantity" type="number" min="50" max="10000" step="1" placeholder="От 50 до 10 000"></label></fieldset>
+      <fieldset class="calc-group"><legend>Вариант печати</legend><div class="calc-options calc-print"><label><input type="radio" name="print-type" value="cmyk" checked>CMYK</label><label><input type="radio" name="print-type" value="white">Белый цвет</label><label><input type="radio" name="print-type" value="white-cmyk">Белый + CMYK</label></div></fieldset>
+      <div class="calc-result" aria-live="polite"><strong id="calc-total">—</strong><span>за тираж</span><span id="calc-unit">— ₽ за штуку</span><p id="calc-detail">Введите размер и тираж для расчёта.</p></div>
+      <p class="calc-minimum">Минимальный заказ — 500 руб.</p><p class="calc-disclaimer">Контурная резка любой формы уже включена в стоимость. Расчёт предварительный. Итоговую стоимость и срок подтвердим после проверки заказа и макета.</p>
+      <div class="calc-messenger-actions"><a class="calc-messenger calc-telegram" href="https://t.me/copy1eft" target="_blank" rel="noopener noreferrer"><img src="../images/social/telegram.svg" alt="" width="20" height="20">Написать в Telegram</a><a class="calc-messenger" href="https://max.ru/id463229832170_1_bot" target="_blank" rel="noopener noreferrer"><img src="../images/social/max.svg" alt="" width="20" height="20">Написать в MAX</a></div>
+      <button class="calc-copy" id="calc-copy" type="button">Скопировать параметры заказа</button><p class="calc-copy-status" id="calc-copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div></section>
     <!-- Для бизнеса -->
     <section class="section" id="applications">
       <div class="container">
