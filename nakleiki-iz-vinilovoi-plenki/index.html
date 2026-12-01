@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Наклейки и этикетки — Типография «Копилефт» в Воронеже</title>
   <meta name="description" content="Наклейки и этикетки для бизнеса в Воронеже. Типография «Копилефт».">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=sticker-smooth-1">
 </head>
 <body>
 
@@ -47,16 +47,51 @@
       <a class="button sticker-hero-cta" href="#sticker-calculator">Рассчитать стоимость</a><p class="sticker-hero-note">Обычно изготавливаем за 1–2 рабочих дня. Срочный заказ обсудим.</p>
       <ul class="sticker-hero-points"><li>▤　Тиражи от 50 до 10 000 штук</li><li>✂　Контурная резка включена</li><li>◉　Наклейки на листах</li></ul>
     </div>
-    <div class="sticker-calculator-card" id="sticker-calculator">
-      <fieldset class="calc-group"><legend>Выберите материал</legend><div class="calc-options">
-        <label><input type="radio" name="material" value="white" checked>Белая плёнка</label><label><input type="radio" name="material" value="clear">Прозрачная плёнка</label><label><input type="radio" name="material" value="holographic">Голографическая плёнка</label><label><input type="radio" name="material" value="gold">Золотая плёнка</label><label><input type="radio" name="material" value="silver">Серебряная плёнка</label></div></fieldset>
-      <fieldset class="calc-group"><legend>Размер одной наклейки</legend><div class="calc-inputs"><label>Ширина, мм<input id="sticker-width" type="number" min="1" step="1" placeholder="Например, 50"></label><label>Высота, мм<input id="sticker-height" type="number" min="1" step="1" placeholder="Например, 50"></label></div><small>Укажите максимальную ширину и высоту одной наклейки.</small></fieldset>
-      <fieldset class="calc-group"><legend>Выберите тираж</legend><div class="calc-quantity-presets"><button type="button" data-quantity="50">50</button><button type="button" data-quantity="100">100</button><button type="button" data-quantity="300">300</button><button type="button" data-quantity="500">500</button><button type="button" data-quantity="1000">1 000</button></div><label class="calc-custom">Другое количество<input id="sticker-quantity" type="number" min="50" max="10000" step="1" placeholder="От 50 до 10 000"></label></fieldset>
-      <fieldset class="calc-group"><legend>Вариант печати</legend><div class="calc-options calc-print"><label><input type="radio" name="print-type" value="cmyk" checked>CMYK</label><label><input type="radio" name="print-type" value="white">Белый цвет</label><label><input type="radio" name="print-type" value="white-cmyk">Белый + CMYK</label></div></fieldset>
-      <div class="calc-result" aria-live="polite"><strong id="calc-total">—</strong><span>за тираж</span><span id="calc-unit">— ₽ за штуку</span><p id="calc-detail">Введите размер и тираж для расчёта.</p></div>
-      <p class="calc-minimum">Минимальный заказ — 500 руб.</p><p class="calc-disclaimer">Контурная резка любой формы уже включена в стоимость. Расчёт предварительный. Итоговую стоимость и срок подтвердим после проверки заказа и макета.</p>
-      <div class="calc-messenger-actions"><a class="calc-messenger calc-telegram" href="https://t.me/copy1eft" target="_blank" rel="noopener noreferrer"><img src="../images/social/telegram.svg" alt="" width="20" height="20">Написать в Telegram</a><a class="calc-messenger" href="https://max.ru/id463229832170_1_bot" target="_blank" rel="noopener noreferrer"><img src="../images/social/max.svg" alt="" width="20" height="20">Написать в MAX</a></div>
-      <button class="calc-copy" id="calc-copy" type="button">Скопировать параметры заказа</button><p class="calc-copy-status" id="calc-copy-status" role="status" aria-live="polite"></p>
+    <div class="sticker-calculator-card" id="sticker-calculator" role="region" aria-label="Калькулятор наклеек">
+      <fieldset class="calc-group"><legend>Выберите размер</legend>
+        <div class="calc-choice-list">
+          <label class="calc-choice"><input type="radio" name="sticker-size" value="20" checked><span>2 × 2 см</span></label>
+          <label class="calc-choice"><input type="radio" name="sticker-size" value="30"><span>3 × 3 см</span></label>
+          <label class="calc-choice"><input type="radio" name="sticker-size" value="40"><span>4 × 4 см</span></label>
+          <label class="calc-choice"><input type="radio" name="sticker-size" value="custom"><span>Свой размер</span></label>
+        </div>
+        <div class="calc-inputs" id="calc-custom-size" hidden>
+          <label>Ширина, мм<input id="sticker-width" type="number" min="0" step="any" value="20" inputmode="decimal" aria-describedby="calc-size-error"></label>
+          <label>Высота, мм<input id="sticker-height" type="number" min="0" step="any" value="20" inputmode="decimal" aria-describedby="calc-size-error"></label>
+        </div>
+        <p class="calc-error" id="calc-size-error" aria-live="polite"></p>
+      </fieldset>
+      <fieldset class="calc-group"><legend>Выберите тираж</legend>
+        <div class="calc-choice-list">
+          <label class="calc-choice"><input type="radio" name="sticker-run" value="50" checked><span>50 шт.</span><strong data-price-quantity="50">—</strong></label>
+          <label class="calc-choice"><input type="radio" name="sticker-run" value="100"><span>100 шт.</span><strong data-price-quantity="100">—</strong></label>
+          <label class="calc-choice"><input type="radio" name="sticker-run" value="500"><span>500 шт.</span><strong data-price-quantity="500">—</strong></label>
+          <label class="calc-choice"><input type="radio" name="sticker-run" value="1000"><span>1 000 шт.</span><strong data-price-quantity="1000">—</strong></label>
+          <label class="calc-choice"><input type="radio" name="sticker-run" value="10000"><span>10 000 шт.</span><strong data-price-quantity="10000">—</strong></label>
+          <label class="calc-choice"><input type="radio" name="sticker-run" value="custom"><span>Свой тираж</span></label>
+        </div>
+        <label class="calc-custom" id="calc-custom-run" hidden>Количество, шт.<input id="sticker-quantity" type="number" min="50" max="10000" step="1" value="50" inputmode="numeric" aria-describedby="calc-quantity-error"></label>
+        <p class="calc-error" id="calc-quantity-error" aria-live="polite"></p>
+      </fieldset>
+      <fieldset class="calc-group"><legend>Дополнительные опции</legend>
+        <div class="calc-special-materials">
+          <label><input type="checkbox" name="special-material" value="gold"><i class="calc-swatch calc-gold" aria-hidden="true"></i>Золотая плёнка</label>
+          <label><input type="checkbox" name="special-material" value="silver"><i class="calc-swatch calc-silver" aria-hidden="true"></i>Серебряная плёнка</label>
+          <label><input type="checkbox" name="special-material" value="holographic"><i class="calc-swatch calc-holographic" aria-hidden="true"></i>Голографическая плёнка</label>
+        </div>
+        <small>По умолчанию — белая плёнка. Можно выбрать одну специальную плёнку.</small>
+        <label class="calc-print-label" for="sticker-print">Вариант печати</label>
+        <select id="sticker-print"><option value="cmyk">CMYK</option><option value="white">Белый цвет (+15%)</option><option value="white-cmyk">Белый + CMYK (+30%)</option></select>
+      </fieldset>
+      <div class="calc-result" aria-live="polite" aria-atomic="true"><strong id="calc-total">—</strong><span>за тираж</span><span id="calc-unit"></span><p id="calc-detail"></p></div>
+      <p class="calc-minimum">Минимальный заказ — 500 ₽.</p>
+      <p class="calc-cut-note">Контурная резка любой формы уже включена в стоимость.</p>
+      <p class="calc-disclaimer">Наклейки выдаём на листах; размер листов можно согласовать при заказе.</p>
+      <p class="calc-disclaimer">Расчёт предварительный. Итоговую стоимость и срок подтвердим после проверки заказа и макета.</p>
+      <div class="calc-messenger-actions"><a class="calc-messenger calc-telegram" href="https://t.me/copy1eft" target="_blank" rel="noopener noreferrer">Написать в Telegram</a><a class="calc-messenger calc-max" href="https://max.ru/u/f9LHod5BAnBpLBc3LMJbQYp5Y9p27aOlLSl-cdljvgVgJqPGALyDVFj5ltE" target="_blank" rel="noopener noreferrer">Написать в MAX</a></div>
+      <button class="calc-copy" id="calc-copy" type="button" disabled>Скопировать параметры заказа</button>
+      <p id="calc-copy-status" class="calc-copy-status" role="status"></p>
+      <textarea id="calc-copy-fallback" rows="8" readonly hidden aria-label="Параметры заказа для ручного копирования"></textarea>
     </div>
   </div></section>
     <!-- Для бизнеса -->
@@ -115,6 +150,6 @@
   </div>
 </footer>
 
-<script src="../script.js"></script>
+<script src="../script.js?v=sticker-smooth-1"></script>
 </body>
 </html>

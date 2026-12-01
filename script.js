@@ -100,24 +100,116 @@ if (callbackForm && callbackPhone && callbackStatus) {
   });
 }
 
-// Предварительный расчёт наклеек: площадь без технологических потерь.
+// Калькулятор наклеек: линейная интерполяция общей стоимости между опорными точками.
 (() => {
-  const root=document.querySelector('.sticker-calculator-card'); if(!root)return;
-  const w=root.querySelector('#sticker-width'),h=root.querySelector('#sticker-height'),q=root.querySelector('#sticker-quantity');
-  const total=root.querySelector('#calc-total'),unit=root.querySelector('#calc-unit'),detail=root.querySelector('#calc-detail');
-  const presets=[...root.querySelectorAll('[data-quantity]')];
-  const mat={white:0,clear:0,holographic:10,gold:10,silver:10}, ink={cmyk:0,white:15,'white-cmyk':30};
-  const rates=[[.5,3500],[1,2500],[2,1800],[4,1600],[6,1400],[10,1200],[15,1100],[20,1000],[Infinity,950]];
-  const n=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),r=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
-  function update(){const width=+w.value,height=+h.value,qty=+q.value;presets.forEach(b=>b.classList.toggle('is-active',+b.dataset.quantity===qty));
-    if(!width||!height||!qty){total.textContent='—';unit.textContent='— ₽ за штуку';detail.textContent='Введите размер и тираж для расчёта.';return;}
-    if(!Number.isInteger(qty)||qty<50||qty>10000){total.textContent='—';unit.textContent='';detail.textContent='Для такого тиража напишите нам — обсудим возможность изготовления.';return;}
-    const area=width*height*qty/1e6,rate=rates.find(([limit])=>area<=limit)[1],base=area*rate;
-    const m=root.querySelector('[name="material"]:checked').value,p=root.querySelector('[name="print-type"]:checked').value;
-    const price=Math.max(500,base*(1+(mat[m]+ink[p])/100));total.textContent=`${r.format(Math.round(price))} ₽`;unit.textContent=`${n.format(price/qty)} ₽ за штуку`;detail.textContent=`Площадь ${n.format(area)} м² · тариф ${r.format(rate)} ₽/м²`;
+  const root = document.querySelector('.sticker-calculator-card');
+  if (!root) return;
+  const find = (selector) => root.querySelector(selector);
+  const widthInput = find('#sticker-width');
+  const heightInput = find('#sticker-height');
+  const quantityInput = find('#sticker-quantity');
+  const printInput = find('#sticker-print');
+  const materials = [...root.querySelectorAll('[name="special-material"]')];
+  const prices = [...root.querySelectorAll('[data-price-quantity]')];
+  const total = find('#calc-total');
+  const unit = find('#calc-unit');
+  const detail = find('#calc-detail');
+  const copy = find('#calc-copy');
+  const copyStatus = find('#calc-copy-status');
+  const fallback = find('#calc-copy-fallback');
+  const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  const unitMoney = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const areaFormat = new Intl.NumberFormat('ru-RU', { maximumSignificantDigits: 4 });
+  const points = [[0.5, 1750], [1, 2500], [2, 3600], [4, 6400],
+    [6, 8400], [10, 12000], [15, 16500], [20, 19000]];
+  const ink = { cmyk: 0, white: 15, 'white-cmyk': 30 };
+  const materialNames = { gold: 'Золотая плёнка', silver: 'Серебряная плёнка', holographic: 'Голографическая плёнка' };
+  const printNames = { cmyk: 'CMYK', white: 'Белый цвет', 'white-cmyk': 'Белый + CMYK' };
+  let orderText = '';
+
+  function basePrice(area) {
+    if (area <= 0.5) return area * 3500;
+    if (area >= 20) return area * 950;
+    for (let i = 1; i < points.length; i++) {
+      const [rightArea, rightPrice] = points[i];
+      if (area <= rightArea) {
+        const [leftArea, leftPrice] = points[i - 1];
+        return leftPrice + (area - leftArea) * (rightPrice - leftPrice) / (rightArea - leftArea);
+      }
+    }
   }
-  root.querySelectorAll('input').forEach(el=>el.addEventListener('input',update));root.querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',update));
-  presets.forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.quantity;update();}));
-  root.querySelector('#calc-copy').addEventListener('click',async()=>{const m=root.querySelector('[name="material"]:checked').closest('label').textContent.trim(),p=root.querySelector('[name="print-type"]:checked').closest('label').textContent.trim();const text=`Материал: ${m}\nРазмер: ${w.value||'—'} × ${h.value||'—'} мм\nТираж: ${q.value||'—'}\nПечать: ${p}\n${detail.textContent}\nСтоимость: ${total.textContent}`;const status=root.querySelector('#calc-copy-status');try{await navigator.clipboard.writeText(text);status.textContent='Параметры скопированы';}catch{status.textContent=text;}});
+
+  function update() {
+    const size = find('[name="sticker-size"]:checked').value;
+    const run = find('[name="sticker-run"]:checked').value;
+    find('#calc-custom-size').hidden = size !== 'custom';
+    find('#calc-custom-run').hidden = run !== 'custom';
+    const width = size === 'custom' ? Number(widthInput.value) : Number(size);
+    const height = size === 'custom' ? Number(heightInput.value) : Number(size);
+    const quantity = run === 'custom' ? Number(quantityInput.value) : Number(run);
+    const validSize = Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0
+      && Number.isFinite(width * height * 10000);
+    const validQuantity = Number.isInteger(quantity) && quantity >= 50 && quantity <= 10000;
+    find('#calc-size-error').textContent = validSize ? '' : 'Укажите положительные ширину и высоту в миллиметрах.';
+    find('#calc-quantity-error').textContent = validQuantity ? '' : 'Для такого тиража напишите нам — обсудим возможность изготовления. Укажите целое число от 50 до 10 000.';
+    widthInput.setAttribute('aria-invalid', String(size === 'custom' && !validSize));
+    heightInput.setAttribute('aria-invalid', String(size === 'custom' && !validSize));
+    quantityInput.setAttribute('aria-invalid', String(!validQuantity));
+    const material = materials.find((input) => input.checked);
+    const factor = 1 + ((material ? 10 : 0) + ink[printInput.value]) / 100;
+    const calculate = (count) => basePrice(width * height * count / 1e6) * factor;
+    prices.forEach((price) => {
+      price.textContent = validSize ? `${money.format(calculate(Number(price.dataset.priceQuantity)))} ₽` : '—';
+    });
+    orderText = '';
+    copy.disabled = !validSize || !validQuantity;
+    copyStatus.textContent = '';
+    fallback.hidden = true;
+    fallback.value = '';
+    if (copy.disabled) {
+      total.textContent = '—';
+      unit.textContent = '';
+      detail.textContent = 'Укажите корректные размер и тираж для расчёта.';
+      return;
+    }
+    const area = width * height * quantity / 1e6;
+    const price = calculate(quantity);
+    total.textContent = `${money.format(price)} ₽`;
+    unit.textContent = `${unitMoney.format(price / quantity)} ₽ за штуку`;
+    const displayArea = area < 0.001 ? areaFormat.format(area) : new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 3 }).format(area);
+    detail.textContent = `Площадь: ${displayArea} м²`;
+    orderText = [
+      `Материал: ${material ? materialNames[material.value] : 'Белая плёнка'}`,
+      `Размер: ${width} × ${height} мм`, `Тираж: ${quantity} шт.`,
+      `Печать: ${printNames[printInput.value]}`, `Площадь: ${displayArea} м²`,
+      `Предварительная стоимость: ${money.format(price)} ₽`,
+      `Цена за штуку: ${unitMoney.format(price / quantity)} ₽`,
+      'Минимальный заказ — 500 ₽. Контурная резка включена.'
+    ].join('\n');
+  }
+
+  root.addEventListener('change', (event) => {
+    if (materials.includes(event.target) && event.target.checked) {
+      materials.forEach((input) => { if (input !== event.target) input.checked = false; });
+    }
+    update();
+  });
+  root.addEventListener('input', (event) => {
+    if (event.target === widthInput || event.target === heightInput || event.target === quantityInput) update();
+  });
+  copy.addEventListener('click', async () => {
+    if (!orderText) return;
+    const text = orderText;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyStatus.textContent = 'Параметры скопированы';
+    } catch {
+      fallback.value = text;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      copyStatus.textContent = 'Выделите и скопируйте параметры вручную.';
+    }
+  });
   update();
 })();
