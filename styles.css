@@ -1113,8 +1113,6 @@ input {
 #calc-total { font-size: 26px; line-height: 1.1; }#calc-unit { margin-left: auto; font-size: 13px; }
 #calc-detail { flex: 0 0 100%; color: #626970; font-size: 12px; margin: 0; }
 .calc-minimum { color: #ad431f; font-size: 13px; margin: 8px 0; }
-.calc-cut-note { font-size: 13px; font-weight: 700; line-height: 1.4; margin: 5px 0; }
-.calc-disclaimer { color: #626970; font-size: 12px; line-height: 1.4; margin: 4px 0; }
 .calc-messenger-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .calc-messenger { min-height: 40px; border-radius: 10px; display: flex; justify-content: center; align-items: center; text-align: center; padding: 8px; font-size: 13px; font-weight: 750; text-decoration: none; }
 .calc-telegram { background: #f04a25; color: white; }.calc-max { color: #14171c; background: white; border: 1px solid #cbd0d5; }
@@ -1124,3 +1122,14 @@ input {
 @media (max-width: 1050px) { .sticker-hero-grid { gap: 28px; grid-template-columns: 1fr 430px; } }
 @media (max-width: 800px) { .sticker-hero-grid { grid-template-columns: 1fr; gap: 25px; }.sticker-hero { padding-top: 20px; }.sticker-calculator-card { width: 100%; max-width: 500px; justify-self: center; box-sizing: border-box; }.sticker-hero-copy h1 { font-size: clamp(34px, 7vw, 48px); }.sticker-hero-text { font-size: 17px; }.sticker-hero-cta { min-width: 0; width: 100%; }.sticker-hero-points { margin-top: 22px; } }
 @media (max-width: 380px) { .sticker-calculator-card { padding: 18px 14px; }.calc-special-materials { grid-template-columns: 1fr; }.calc-messenger-actions { grid-template-columns: 1fr; } }
+
+/* Часто задаваемые вопросы */
+.faq-section { padding-top: 76px; padding-bottom: 76px; }
+.faq-list { max-width: 860px; margin: 28px auto 0; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { position: relative; padding: 22px 44px 22px 0; color: var(--ink); font-size: 19px; font-weight: 700; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; position: absolute; top: 17px; right: 4px; color: var(--accent); font-size: 27px; font-weight: 400; line-height: 1; }
+.faq-item[open] summary::after { content: '\2212'; }
+.faq-item p { max-width: 760px; margin: -4px 44px 22px 0; color: var(--muted); line-height: 1.65; }
+@media (max-width: 800px) { .faq-section { padding-top: 52px; padding-bottom: 52px; } .faq-item summary { font-size: 17px; } }
