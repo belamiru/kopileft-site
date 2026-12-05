@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Наклейки и этикетки — Типография «Копилефт» в Воронеже</title>
   <meta name="description" content="Наклейки и этикетки для бизнеса в Воронеже. Типография «Копилефт».">
-  <link rel="stylesheet" href="../styles.css?v=sticker-smooth-1">
+  <link rel="stylesheet" href="../styles.css?v=sticker-sheets-1">
 </head>
 <body>
 
@@ -50,14 +50,14 @@
     <div class="sticker-calculator-card" id="sticker-calculator" role="region" aria-label="Калькулятор наклеек">
       <fieldset class="calc-group"><legend>Выберите размер</legend>
         <div class="calc-choice-list">
-          <label class="calc-choice"><input type="radio" name="sticker-size" value="20" checked><span>2 × 2 см</span></label>
-          <label class="calc-choice"><input type="radio" name="sticker-size" value="30"><span>3 × 3 см</span></label>
-          <label class="calc-choice"><input type="radio" name="sticker-size" value="40"><span>4 × 4 см</span></label>
+          <label class="calc-choice"><input type="radio" name="sticker-size" value="2" checked><span>2 × 2 см</span></label>
+          <label class="calc-choice"><input type="radio" name="sticker-size" value="3"><span>3 × 3 см</span></label>
+          <label class="calc-choice"><input type="radio" name="sticker-size" value="4"><span>4 × 4 см</span></label>
           <label class="calc-choice"><input type="radio" name="sticker-size" value="custom"><span>Свой размер</span></label>
         </div>
         <div class="calc-inputs" id="calc-custom-size" hidden>
-          <label>Ширина, мм<input id="sticker-width" type="number" min="0" step="any" value="20" inputmode="decimal" aria-describedby="calc-size-error"></label>
-          <label>Высота, мм<input id="sticker-height" type="number" min="0" step="any" value="20" inputmode="decimal" aria-describedby="calc-size-error"></label>
+          <label>Ширина, см<input id="sticker-width" type="text" inputmode="decimal" value="2" autocomplete="off" aria-describedby="calc-size-error"></label>
+          <label>Высота, см<input id="sticker-height" type="text" inputmode="decimal" value="2" autocomplete="off" aria-describedby="calc-size-error"></label>
         </div>
         <p class="calc-error" id="calc-size-error" aria-live="polite"></p>
       </fieldset>
@@ -81,16 +81,74 @@
         </div>
         <small>По умолчанию — белая плёнка. Можно выбрать одну специальную плёнку.</small>
         <label class="calc-print-label" for="sticker-print">Вариант печати</label>
-        <select id="sticker-print"><option value="cmyk">CMYK</option><option value="white">Белый цвет (+15%)</option><option value="white-cmyk">Белый + CMYK (+30%)</option></select>
+        <select id="sticker-print"><option value="cmyk">Полноцветная печать</option><option value="white">Белый цвет (+15%)</option><option value="white-cmyk">Белый + Полноцветная печать (+30%)</option></select>
       </fieldset>
       <div class="calc-result" aria-live="polite" aria-atomic="true"><strong id="calc-total">—</strong><span>за тираж</span><span id="calc-unit"></span><p id="calc-detail"></p></div>
       <p class="calc-minimum">Минимальный заказ — 500 ₽.</p>
-      <div class="calc-messenger-actions"><a class="calc-messenger calc-telegram" href="https://t.me/copy1eft" target="_blank" rel="noopener noreferrer">Написать в Telegram</a><a class="calc-messenger calc-max" href="https://max.ru/u/f9LHod5BAnBpLBc3LMJbQYp5Y9p27aOlLSl-cdljvgVgJqPGALyDVFj5ltE" target="_blank" rel="noopener noreferrer">Написать в MAX</a></div>
+      <div class="calc-messenger-actions"><a class="calc-messenger calc-telegram" href="https://t.me/copy1eft" target="_blank" rel="noopener noreferrer"><img src="../images/social/telegram.svg" alt="" width="20" height="20">Написать в Telegram</a><a class="calc-messenger calc-max" href="https://max.ru/u/f9LHod5BAnBpLBc3LMJbQYp5Y9p27aOlLSl-cdljvgVgJqPGALyDVFj5ltE" target="_blank" rel="noopener noreferrer"><img src="../images/social/max.svg" alt="" width="20" height="20">Написать в MAX</a></div>
       <button class="calc-copy" id="calc-copy" type="button" disabled>Скопировать параметры заказа</button>
       <p id="calc-copy-status" class="calc-copy-status" role="status"></p>
       <textarea id="calc-copy-fallback" rows="8" readonly hidden aria-label="Параметры заказа для ручного копирования"></textarea>
     </div>
   </div></section>
+
+    <section class="section materials-section" id="materials">
+      <div class="container">
+        <div class="materials-head">
+          <h2>Материалы для наклеек и этикеток</h2>
+          <p>Печатаем на четырёх видах плёнки. Выберите материал под вашу задачу, а если сомневаетесь — поможем разобраться.</p>
+        </div>
+
+        <div class="materials-grid">
+          <article class="material-card">
+            <img src="../images/materials/white.jpg" alt="Белая самоклеящаяся плёнка для наклеек и этикеток" width="1024" height="1024" loading="lazy" decoding="async">
+            <div class="material-card-body">
+              <h3>Белая плёнка</h3>
+              <p>Универсальный вариант для наклеек и этикеток.</p>
+            </div>
+          </article>
+
+          <article class="material-card">
+            <img src="../images/materials/holographic.jpg" alt="Голографическая плёнка с переливающимся эффектом" width="1024" height="1024" loading="lazy" decoding="async">
+            <div class="material-card-body">
+              <h3>Голографическая плёнка</h3>
+              <p>Для наклеек и этикеток с переливающимся эффектом.</p>
+            </div>
+          </article>
+
+          <article class="material-card">
+            <img src="../images/materials/gold.jpg" alt="Золотая плёнка с золотистым эффектом" width="1024" height="1024" loading="lazy" decoding="async">
+            <div class="material-card-body">
+              <h3>Золотая плёнка</h3>
+              <p>Для оформления наклеек и этикеток с золотистым эффектом.</p>
+            </div>
+          </article>
+
+          <article class="material-card">
+            <img src="../images/materials/silver.jpg" alt="Серебряная плёнка с серебристым эффектом" width="1024" height="1024" loading="lazy" decoding="async">
+            <div class="material-card-body">
+              <h3>Серебряная плёнка</h3>
+              <p>Для оформления наклеек и этикеток с серебристым эффектом.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sheets-section" id="sheets">
+      <div class="container sheets-inner">
+        <div class="sheets-media" aria-hidden="true">
+          <div class="sheets-placeholder">Место для фото</div>
+        </div>
+
+        <div class="sheets-copy">
+          <h2>Наклейки на листах с контурной резкой</h2>
+          <p>Готовые наклейки вы получите на листах. Мы выполним контурную резку по форме вашего макета — она уже входит в стоимость.</p>
+          <p>Нужен определённый размер листа? Сообщите нам при заказе — согласуем удобный вариант. Мы можем порезать вам квадратные листы или нарезать длинными полосками, чтобы удобнее было хранить или пересылать.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-muted faq-section" id="faq">
       <div class="container">
         <h2>Часто задаваемые вопросы</h2>
@@ -175,6 +233,6 @@
   </div>
 </footer>
 
-<script src="../script.js?v=sticker-smooth-1"></script>
+<script src="../script.js?v=sticker-sheets-1"></script>
 </body>
 </html>

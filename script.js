@@ -120,12 +120,19 @@ if (callbackForm && callbackPhone && callbackStatus) {
   const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
   const unitMoney = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const areaFormat = new Intl.NumberFormat('ru-RU', { maximumSignificantDigits: 4 });
+  const cmFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
   const points = [[0.5, 1750], [1, 2500], [2, 3600], [4, 6400],
     [6, 8400], [10, 12000], [15, 16500], [20, 19000]];
   const ink = { cmyk: 0, white: 15, 'white-cmyk': 30 };
   const materialNames = { gold: 'Золотая плёнка', silver: 'Серебряная плёнка', holographic: 'Голографическая плёнка' };
-  const printNames = { cmyk: 'CMYK', white: 'Белый цвет', 'white-cmyk': 'Белый + CMYK' };
+  const printNames = { cmyk: 'Полноцветная печать', white: 'Белый цвет', 'white-cmyk': 'Белый + Полноцветная печать' };
   let orderText = '';
+
+  function parseSize(value) {
+    const normalized = String(value).trim().replace(',', '.');
+    if (!/^\d+(?:\.\d+)?$/.test(normalized)) return NaN;
+    return Number(normalized);
+  }
 
   function basePrice(area) {
     if (area <= 0.5) return area * 3500;
@@ -144,20 +151,20 @@ if (callbackForm && callbackPhone && callbackStatus) {
     const run = find('[name="sticker-run"]:checked').value;
     find('#calc-custom-size').hidden = size !== 'custom';
     find('#calc-custom-run').hidden = run !== 'custom';
-    const width = size === 'custom' ? Number(widthInput.value) : Number(size);
-    const height = size === 'custom' ? Number(heightInput.value) : Number(size);
+    const width = size === 'custom' ? parseSize(widthInput.value) : Number(size);
+    const height = size === 'custom' ? parseSize(heightInput.value) : Number(size);
     const quantity = run === 'custom' ? Number(quantityInput.value) : Number(run);
     const validSize = Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0
       && Number.isFinite(width * height * 10000);
     const validQuantity = Number.isInteger(quantity) && quantity >= 50 && quantity <= 10000;
-    find('#calc-size-error').textContent = validSize ? '' : 'Укажите положительные ширину и высоту в миллиметрах.';
+    find('#calc-size-error').textContent = validSize ? '' : 'Укажите ширину и высоту в сантиметрах, например 2,5.';
     find('#calc-quantity-error').textContent = validQuantity ? '' : 'Для такого тиража напишите нам — обсудим возможность изготовления. Укажите целое число от 50 до 10 000.';
     widthInput.setAttribute('aria-invalid', String(size === 'custom' && !validSize));
     heightInput.setAttribute('aria-invalid', String(size === 'custom' && !validSize));
     quantityInput.setAttribute('aria-invalid', String(!validQuantity));
     const material = materials.find((input) => input.checked);
     const factor = 1 + ((material ? 10 : 0) + ink[printInput.value]) / 100;
-    const calculate = (count) => basePrice(width * height * count / 1e6) * factor;
+    const calculate = (count) => basePrice(width * height * count / 1e4) * factor;
     prices.forEach((price) => {
       price.textContent = validSize ? `${money.format(calculate(Number(price.dataset.priceQuantity)))} ₽` : '—';
     });
@@ -172,7 +179,7 @@ if (callbackForm && callbackPhone && callbackStatus) {
       detail.textContent = 'Укажите корректные размер и тираж для расчёта.';
       return;
     }
-    const area = width * height * quantity / 1e6;
+    const area = width * height * quantity / 1e4;
     const price = calculate(quantity);
     total.textContent = `${money.format(price)} ₽`;
     unit.textContent = `${unitMoney.format(price / quantity)} ₽ за штуку`;
@@ -180,7 +187,7 @@ if (callbackForm && callbackPhone && callbackStatus) {
     detail.textContent = `Площадь: ${displayArea} м²`;
     orderText = [
       `Материал: ${material ? materialNames[material.value] : 'Белая плёнка'}`,
-      `Размер: ${width} × ${height} мм`, `Тираж: ${quantity} шт.`,
+      `Размер: ${cmFormat.format(width)} × ${cmFormat.format(height)} см`, `Тираж: ${quantity} шт.`,
       `Печать: ${printNames[printInput.value]}`, `Площадь: ${displayArea} м²`,
       `Предварительная стоимость: ${money.format(price)} ₽`,
       `Цена за штуку: ${unitMoney.format(price / quantity)} ₽`,
@@ -212,4 +219,60 @@ if (callbackForm && callbackPhone && callbackStatus) {
     }
   });
   update();
+})();
+
+// Страница «Полиграфия»: копирование шаблона запроса в финальном блоке.
+(() => {
+  const button = document.querySelector('#copy-request');
+  if (!button) return;
+  const status = document.querySelector('#copy-request-status');
+  const fallbackArea = document.querySelector('#copy-request-fallback');
+  const request = [
+    'Здравствуйте! Хочу заказать печать полиграфии.',
+    'Формат:',
+    'Тираж:',
+    'Печать: односторонняя / двухсторонняя',
+    'Срок:',
+    'Макет: приложу файлом'
+  ].join('\n');
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Ниже — запасной способ для браузеров без доступа к Clipboard API.
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    document.body.appendChild(area);
+    area.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    document.body.removeChild(area);
+    return copied;
+  }
+
+  button.addEventListener('click', async () => {
+    if (await copyToClipboard(request)) {
+      status.textContent = 'Запрос скопирован — вставьте его в чат.';
+      return;
+    }
+    if (fallbackArea) {
+      fallbackArea.value = request;
+      fallbackArea.hidden = false;
+      fallbackArea.focus();
+      fallbackArea.select();
+      status.textContent = 'Выделите и скопируйте текст вручную.';
+      return;
+    }
+    status.textContent = 'Не удалось скопировать. Напишите нам в Telegram или MAX.';
+  });
 })();
